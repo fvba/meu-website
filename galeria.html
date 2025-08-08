@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>flavio.borges() - Galeria</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    
+  </style>
+</head>
+<body>
+
+  <!-- Menu fixo -->
+  <header>
+    <nav class="menu">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="sobre.html">Sobre mim</a></li>
+        <li><a href="projetos.html">Projetos</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contato.html">Contato</a></li>
+        <li><a href="galeria.html">Galeria</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Galeria -->
+  <main class="galeria-container">
+    <h2 style="text-align:center; color:#00f0ff; margin-bottom: 30px;">Galeria de Imagens</h2>
+
+    <div class="galeria-grid">
+      <!-- Item 1 -->
+      <div class="galeria-item" onclick="abrirModal('imagens/galeria/monitoramento.jpg', 'Sala de Videomonitoramento')">
+        <img src="imagens/galeria/monitoramento.jpg" alt="Sala de Videomonitoramento">
+        <p class="galeria-legenda">Sala de Videomonitoramento</p>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="galeria-item" onclick="abrirModal('imagens/galeria/sonsa.jpg', 'Minha cachorra, Sonsa')">
+        <img src="imagens/galeria/sonsa.jpg" alt="Minha cachorra, Sonsa">
+        <p class="galeria-legenda">Minha cachorra, Sonsa</p>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="galeria-item" onclick="abrirModal('imagens/galeria/traffic-officer.jpg', 'Agente de Trânsito')">
+        <img src="imagens/galeria/traffic-officer.jpg" alt="Agente de Trânsito">
+        <p class="galeria-legenda">Agente de Trânsito</p>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="galeria-item" onclick="abrirModal('imagens/galeria/ushuaia.jpg', 'Viagem a Ushuaia - Argentina')">
+        <img src="imagens/galeria/ushuaia.jpg" alt="Viagem a Ushuaia - Argentina">
+        <p class="galeria-legenda">Viagem a Ushuaia - Argentina</p>
+      </div>
+
+      
+  </main>
+
+  <!-- Modal de Imagem -->
+  <div class="modal" id="modal">
+    <span class="modal-close" onclick="fecharModal()">&times;</span>
+    <div class="modal-content">
+      <img id="modal-imagem" src="" alt="">
+      <p class="modal-legenda" id="modal-legenda"></p>
+    </div>
+  </div>
+
+  <!-- Rodapé -->
+  <footer class="footer">
+    <div class="social-links">
+      <a href="https://www.instagram.com/flavioviniciusb" target="_blank" class="social-icon instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://wa.me/5583996214592" target="_blank" class="social-icon whatsapp">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+    </div>
+    <p>&copy; 2025 Flávio Araújo. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Script para modal -->
+  <script>
+    function abrirModal(src, legenda) {
+      document.getElementById("modal-imagem").src = src;
+      document.getElementById("modal-legenda").innerText = legenda;
+      document.getElementById("modal").style.display = "flex";
+    }
+
+    function fecharModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+
+    // Fechar modal ao clicar fora
+    window.onclick = function(event) {
+      const modal = document.getElementById("modal");
+      if (event.target === modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>

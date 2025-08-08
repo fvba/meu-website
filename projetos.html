@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>flavio.borges() - Projetos</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Menu fixo -->
+  <header>
+    <nav class="menu">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="sobre.html">Sobre mim</a></li>
+        <li><a href="projetos.html">Projetos</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contato.html">Contato</a></li>
+        <li><a href="galeria.html">Galeria</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Seção de destaque -->
+  <main class="portfolio-container">
+
+    <!-- Seção 1: Mobilidade Urbana -->
+    <section class="portfolio-section">
+      <h2>Projetos Técnicos em Mobilidade Urbana</h2>
+      <div class="card-grid">
+
+        <!-- Card exemplo -->
+        <div class="portfolio-card" onclick="abrirModal(this)">
+          <img src="imagens/projetos/corredor-onibus.jpg" alt="Imagem do Projeto 1" />
+          <h3>Sinalização Viária</h3>
+          <p class="descricao">Projeto contendo sinalização vertical e horizontal para via com Corredor Exclusivo de Ônibus.</p>
+          <p class="tecnologias">Tecnologias: AutoCAD, Google Earth</p>
+        </div>
+
+        <br>
+
+        <div class="portfolio-card" onclick="abrirModal(this)">
+          <img src="imagens/projetos/sj-sr.png" alt="Imagem do Projeto 2" />
+          <h3>Planejamento de Mobilidade</h3>
+          <p class="descricao">Mapa de mobilidade urbana para evento festivo.</p>
+          <p class="tecnologias">Tecnologias: Google Earth, CorelDraw</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Seção 2: Engenharia de Software / Projetos Pessoais -->
+    <section class="portfolio-section">
+      <h2>Projetos em Engenharia de Software e Projetos Pessoais</h2>
+      <div class="card-grid">
+
+        <!-- Card exemplo -->
+        <div class="portfolio-card" onclick="abrirModal(this)">
+          <img src="imagens/projetos/app-loja.png" alt="Imagem do Aplicativo de Tarefas" />
+          <h3>App de Loja de Produtos Coreanos</h3>
+          <p class="descricao">Protótipo de aplicativo de loja de produtos coreanos.</p>
+          <p class="tecnologias">Tecnologias: Figma</p>
+        </div>
+
+        <!-- Novo card pode ser adicionado aqui -->
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="footer">
+  <div class="social-links">
+    <a href="https://www.instagram.com/flavioviniciusb" target="_blank" class="social-icon instagram">
+      <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://wa.me/5583996214592" target="_blank" class="social-icon whatsapp">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+  </div>
+  <p>&copy; 2025 Flávio Araújo. Todos os direitos reservados.</p>
+</footer>
+
+
+<!-- Modal do Projeto -->
+<div id="modalProjeto" class="modal">
+  <span class="fechar" onclick="fecharModal()">&times;</span>
+  <img id="modalImagem" class="modal-conteudo" />
+  <div id="modalLegenda" class="modal-legenda"></div>
+</div>
+
+<style>
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  padding-top: 60px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.9);
+  backdrop-filter: blur(6px);
+}
+
+.modal-conteudo {
+  display: block;
+  margin: auto;
+  max-width: 90%;
+  max-height: 70vh;
+  border-radius: 10px;
+}
+
+.modal-legenda {
+  margin: auto;
+  display: block;
+  width: 80%;
+  text-align: center;
+  color: #00f0ff;
+  padding: 15px;
+  font-size: 1rem;
+}
+
+.fechar {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  color: #00f0ff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+}
+</style>
+
+<script>
+function abrirModal(card) {
+  const imagem = card.querySelector('img');
+  const descricao = card.querySelector('h3').textContent + " - " + card.querySelector('.descricao').textContent + " " + card.querySelector('.tecnologias').textContent;
+
+  document.getElementById("modalImagem").src = imagem.src;
+  document.getElementById("modalLegenda").innerText = descricao;
+  document.getElementById("modalProjeto").style.display = "block";
+}
+
+function fecharModal() {
+  document.getElementById("modalProjeto").style.display = "none";
+}
+</script>
+
+
+</body>
+</html>
